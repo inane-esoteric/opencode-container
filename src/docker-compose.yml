@@ -1,0 +1,51 @@
+services:
+  tailscale-opencode:
+    image: tailscale/tailscale:latest
+    container_name: tailscale-opencode
+    hostname: opencode
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      #- TS_EXTRA_ARGS=--advertise-tags=tag:container
+      - TS_STATE_DIR=/var/lib/tailscale
+    volumes:
+      - ts-oc-state:/var/lib/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - net_admin
+      - sys_module
+    restart: unless-stopped
+  opencode:
+    build: .
+    container_name: opencode
+    environment:
+      - OPENCODE_SERVER_PASSWORD=${OPENCODE_SERVER_PASSWORD}
+      - HOSTNAME=0.0.0.0
+      - PORT=80
+    volumes:
+      - oc-config:/home/opencode/.config/opencode
+      - oc-state:/home/opencode/.local/share/opencode
+      - oc-projects:/projects
+    restart: unless-stopped
+    network_mode: service:tailscale-opencode
+    depends_on: 
+        - tailscale-opencode
+volumes:
+  oc-projects:
+    driver: local
+  ts-oc-state:
+    driver: local
+  oc-config:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: './oc-config'
+  oc-state:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: './oc-state'
+
+  

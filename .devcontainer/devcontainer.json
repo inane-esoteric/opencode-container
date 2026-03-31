@@ -1,0 +1,15 @@
+{
+  "name": "opencode-dev",
+  "dockerFile": "Dockerfile",
+  "context": "..",
+  "features": {},
+  "waitFor": "initializeCommand",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.shellIntegration.enabled": true
+      }
+    }
+  }
+}

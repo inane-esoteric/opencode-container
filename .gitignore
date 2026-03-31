@@ -1,0 +1,5 @@
+.env
+config/
+data/
+projects/
+src/oc-state/
