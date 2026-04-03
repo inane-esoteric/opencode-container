@@ -1,0 +1,6 @@
+https://opencode.{$TAILNET_DOMAIN} {
+	reverse_proxy 127.0.0.1:8080
+}
+http://opencode {
+	redir https://opencode.{$TAILNET_DOMAIN}{uri}
+}

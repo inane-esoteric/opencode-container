@@ -19,6 +19,7 @@ services:
       - net_admin
       - sys_module
     restart: unless-stopped
+
   caddy:
     image: caddy:latest
     container_name: opencode-caddy
@@ -26,7 +27,7 @@ services:
     environment:
       - TAILNET_DOMAIN=${TAILNET_DOMAIN}
     volumes:
-      - caddy-config:/etc/caddy:ro
+      - caddy-config:/etc/caddy
       - ts-socket-link:/var/run/tailscale
       - ts-socket-file:/tmp
     depends_on:
