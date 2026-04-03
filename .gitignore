@@ -1,5 +1,23 @@
+# Keys and sensitive info
 .env
-config/
-data/
-projects/
-src/oc-state/
+
+# Tailscale
+src/ts-socket/
+
+# Caddy
+src/caddy-config/*
+!src/caddy-config/caddyfile
+
+# Opencode
+#src/volumes/projects/*
+src/volumes/oc-state/*
+src/volumes/oc-config/*
+src/volumes/ts-socket/file/*
+src/volumes/ts-socket/link/*
+
+# Always include touch files used to identify
+# empty directories to source control
+!touch.md
+
+
+
